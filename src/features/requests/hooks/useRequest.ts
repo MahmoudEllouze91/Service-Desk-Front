@@ -1,10 +1,15 @@
 import { useEffect, useState } from 'react'
-import { advanceRequestStatus, getRequests } from '../services/requestService'
+import {
+  advanceRequestStatus,
+  assignRequestOperator,
+  getRequests,
+} from '../services/requestService'
 import type {
   RequestSortBy,
   RequestSortOrder,
   RequestListItem,
   RequestStatus,
+  RequestUrgency,
 } from '../types/request.types'
 
 export function useRequest() {
@@ -13,6 +18,10 @@ export function useRequest() {
   const [pageSize, setPageSize] = useState(10)
   const [titleFilter, setTitleFilterState] = useState('')
   const [statusFilter, setStatusFilterState] = useState<RequestStatus | ''>('')
+  const [urgencyFilter, setUrgencyFilterState] = useState<RequestUrgency | ''>(
+    '',
+  )
+  const [assignedToMe, setAssignedToMeState] = useState(false)
   const [sortBy, setSortByState] = useState<RequestSortBy>('createdAt')
   const [sortOrder, setSortOrderState] = useState<RequestSortOrder>('desc')
   const [total, setTotal] = useState(0)
@@ -29,7 +38,14 @@ export function useRequest() {
         const result = await getRequests(
           page,
           pageSize,
-          { title: titleFilter, status: statusFilter, sortBy, sortOrder },
+          {
+            title: titleFilter,
+            status: statusFilter,
+            urgency: urgencyFilter,
+            sortBy,
+            sortOrder,
+            assignedToMe,
+          },
           controller.signal,
         )
         if (result.page > result.totalPages) {
@@ -63,7 +79,17 @@ export function useRequest() {
       window.clearTimeout(timer)
       controller.abort()
     }
-  }, [page, pageSize, titleFilter, statusFilter, sortBy, sortOrder, reloadKey])
+  }, [
+    page,
+    pageSize,
+    titleFilter,
+    statusFilter,
+    urgencyFilter,
+    assignedToMe,
+    sortBy,
+    sortOrder,
+    reloadKey,
+  ])
 
   return {
     requests,
@@ -71,6 +97,8 @@ export function useRequest() {
     pageSize,
     titleFilter,
     statusFilter,
+    urgencyFilter,
+    assignedToMe,
     sortBy,
     sortOrder,
     total,
@@ -90,6 +118,14 @@ export function useRequest() {
       setStatusFilterState(value)
       setPage(1)
     },
+    setUrgencyFilter: (value: RequestUrgency | '') => {
+      setUrgencyFilterState(value)
+      setPage(1)
+    },
+    setAssignedToMe: (value: boolean) => {
+      setAssignedToMeState(value)
+      setPage(1)
+    },
     setSortBy: (value: RequestSortBy) => {
       setSortByState(value)
       setPage(1)
@@ -100,6 +136,10 @@ export function useRequest() {
     },
     advanceStatus: async (requestId: string) => {
       await advanceRequestStatus(requestId)
+      setReloadKey((key) => key + 1)
+    },
+    assignOperator: async (requestId: string, operatorId: string) => {
+      await assignRequestOperator(requestId, operatorId)
       setReloadKey((key) => key + 1)
     },
     reload: () => setReloadKey((key) => key + 1),

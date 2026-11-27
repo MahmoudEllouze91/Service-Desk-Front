@@ -1,0 +1,373 @@
+/*
+ * Platform design tokens.
+ * Change these values to customize the app. RGB color tokens use comma-separated
+ * channels so Bootstrap's contextual utilities can share the same palette.
+ */
+:root {
+  color-scheme: light;
+
+  --sd-color-primary: #2857c5;
+  --sd-color-primary-rgb: 40, 87, 197;
+  --sd-color-secondary: #657187;
+  --sd-color-secondary-rgb: 101, 113, 135;
+  --sd-color-success: #198754;
+  --sd-color-success-rgb: 25, 135, 84;
+  --sd-color-info: #0b8494;
+  --sd-color-info-rgb: 11, 132, 148;
+  --sd-color-warning: #e9a23b;
+  --sd-color-warning-rgb: 233, 162, 59;
+  --sd-color-danger: #c43d4b;
+  --sd-color-danger-rgb: 196, 61, 75;
+  --sd-color-page: #f4f6fa;
+  --sd-color-surface: #ffffff;
+  --sd-color-surface-raised: #ffffff;
+  --sd-color-overlay: rgb(0 0 0 / 50%);
+  --sd-color-text: #182230;
+  --sd-color-text-muted: #657187;
+  --sd-color-border: #dce2eb;
+
+  --sd-font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --sd-heading-font-family: var(--sd-font-family);
+  --sd-font-size: 1rem;
+  --sd-line-height: 1.5;
+  --sd-heading-weight: 650;
+  --sd-heading-letter-spacing: -0.025em;
+  --sd-brand-font-size: 1.5rem;
+  --sd-brand-font-weight: 700;
+  --sd-table-header-font-size: 0.75rem;
+  --sd-table-header-letter-spacing: 0.04em;
+
+  --sd-space-unit: 0.25rem;
+  --sd-page-gutter: calc(var(--sd-space-unit) * 6);
+  --sd-page-block-space: calc(var(--sd-space-unit) * 8);
+  --sd-header-block-space: calc(var(--sd-space-unit) * 5);
+  --sd-control-gap: calc(var(--sd-space-unit) * 2);
+
+  --sd-radius-control: 0.5rem;
+  --sd-radius-card: 0.8rem;
+  --sd-radius-dialog: 1rem;
+  --sd-border-width: 1px;
+  --sd-header-accent-width: 3px;
+
+  --sd-button-radius: var(--sd-radius-control);
+  --sd-button-font-weight: 600;
+  --sd-button-padding-x: 1rem;
+  --sd-button-padding-y: 0.55rem;
+  --sd-button-border-width: var(--sd-border-width);
+  --sd-button-primary-bg: var(--sd-color-primary);
+  --sd-button-primary-color: #ffffff;
+  --sd-button-primary-border: var(--sd-color-primary);
+  --sd-button-primary-hover-bg: #1f46a1;
+  --sd-button-primary-hover-color: #ffffff;
+  --sd-button-primary-hover-border: #1f46a1;
+  --sd-button-secondary-color: var(--sd-color-secondary);
+  --sd-button-secondary-border: var(--sd-color-secondary);
+  --sd-button-secondary-hover-bg: var(--sd-color-secondary);
+  --sd-button-secondary-hover-color: #ffffff;
+  --sd-button-secondary-hover-border: var(--sd-color-secondary);
+  --sd-button-danger-color: var(--sd-color-danger);
+  --sd-button-danger-border: var(--sd-color-danger);
+  --sd-button-danger-hover-bg: var(--sd-color-danger);
+  --sd-button-danger-hover-color: #ffffff;
+  --sd-button-danger-hover-border: var(--sd-color-danger);
+  --sd-button-outline-primary-color: var(--sd-color-primary);
+  --sd-button-outline-primary-border: var(--sd-color-primary);
+  --sd-button-outline-primary-hover-bg: var(--sd-color-primary);
+  --sd-button-outline-primary-hover-color: #ffffff;
+  --sd-button-outline-primary-hover-border: var(--sd-color-primary);
+  --sd-button-dark-bg: #182230;
+  --sd-button-dark-color: #ffffff;
+  --sd-button-dark-border: #182230;
+  --sd-button-dark-hover-bg: #0e151e;
+  --sd-button-dark-hover-color: #ffffff;
+  --sd-button-dark-hover-border: #0e151e;
+  --sd-button-light-bg: #ffffff;
+  --sd-button-light-color: #182230;
+  --sd-button-light-border: #dce2eb;
+  --sd-button-light-hover-bg: #f1f3f5;
+  --sd-button-light-hover-color: #182230;
+  --sd-button-light-hover-border: #dce2eb;
+
+  --sd-tag-font-size: 0.75rem;
+  --sd-tag-font-weight: 600;
+  --sd-tag-letter-spacing: 0.01em;
+  --sd-tag-padding-x: 0.6em;
+  --sd-tag-padding-y: 0.35em;
+  --sd-tag-radius: 999px;
+  --sd-tag-border-width: 1px;
+  --sd-tag-status-new-bg: rgb(var(--sd-color-primary-rgb) / 12%);
+  --sd-tag-status-new-color: var(--sd-color-primary);
+  --sd-tag-status-new-border: rgb(var(--sd-color-primary-rgb) / 24%);
+  --sd-tag-status-in-progress-bg: rgb(var(--sd-color-warning-rgb) / 18%);
+  --sd-tag-status-in-progress-color: #885400;
+  --sd-tag-status-in-progress-border: rgb(var(--sd-color-warning-rgb) / 35%);
+  --sd-tag-status-resolved-bg: rgb(var(--sd-color-success-rgb) / 12%);
+  --sd-tag-status-resolved-color: var(--sd-color-success);
+  --sd-tag-status-resolved-border: rgb(var(--sd-color-success-rgb) / 24%);
+  --sd-tag-urgency-low-bg: rgb(var(--sd-color-secondary-rgb) / 12%);
+  --sd-tag-urgency-low-color: var(--sd-color-secondary);
+  --sd-tag-urgency-low-border: rgb(var(--sd-color-secondary-rgb) / 24%);
+  --sd-tag-urgency-normal-bg: rgb(var(--sd-color-info-rgb) / 12%);
+  --sd-tag-urgency-normal-color: var(--sd-color-info);
+  --sd-tag-urgency-normal-border: rgb(var(--sd-color-info-rgb) / 24%);
+  --sd-tag-urgency-high-bg: rgb(var(--sd-color-warning-rgb) / 18%);
+  --sd-tag-urgency-high-color: #885400;
+  --sd-tag-urgency-high-border: rgb(var(--sd-color-warning-rgb) / 35%);
+  --sd-tag-urgency-critical-bg: rgb(var(--sd-color-danger-rgb) / 12%);
+  --sd-tag-urgency-critical-color: var(--sd-color-danger);
+  --sd-tag-urgency-critical-border: rgb(var(--sd-color-danger-rgb) / 24%);
+
+  --sd-shadow-header: 0 0.25rem 0.75rem rgb(24 34 48 / 12%);
+  --sd-shadow-card: 0 0.5rem 1.5rem rgb(24 34 48 / 7%);
+  --sd-shadow-dialog: 0 1rem 3rem rgb(0 0 0 / 20%);
+
+  --sd-content-max-width: 82rem;
+  --sd-table-min-width: 61.25rem;
+  --sd-table-summary-min-width: 16rem;
+  --sd-table-summary-max-width: 25rem;
+  --sd-dialog-max-width: 32rem;
+
+  --bs-primary: var(--sd-color-primary);
+  --bs-primary-rgb: var(--sd-color-primary-rgb);
+  --bs-secondary: var(--sd-color-secondary);
+  --bs-secondary-rgb: var(--sd-color-secondary-rgb);
+  --bs-success: var(--sd-color-success);
+  --bs-success-rgb: var(--sd-color-success-rgb);
+  --bs-info: var(--sd-color-info);
+  --bs-info-rgb: var(--sd-color-info-rgb);
+  --bs-warning: var(--sd-color-warning);
+  --bs-warning-rgb: var(--sd-color-warning-rgb);
+  --bs-danger: var(--sd-color-danger);
+  --bs-danger-rgb: var(--sd-color-danger-rgb);
+  --bs-body-bg: var(--sd-color-page);
+  --bs-body-color: var(--sd-color-text);
+  --bs-secondary-color: var(--sd-color-text-muted);
+  --bs-tertiary-bg: var(--sd-color-surface-raised);
+  --bs-card-bg: var(--sd-color-surface);
+  --bs-card-color: var(--sd-color-text);
+  --bs-list-group-bg: var(--sd-color-surface);
+  --bs-modal-bg: var(--sd-color-surface);
+  --bs-border-color: var(--sd-color-border);
+  --bs-link-color: var(--sd-color-primary);
+  --bs-body-font-family: var(--sd-font-family);
+  --bs-body-font-size: var(--sd-font-size);
+  --bs-body-line-height: var(--sd-line-height);
+  --bs-border-radius: var(--sd-radius-control);
+  --bs-border-radius-sm: calc(var(--sd-radius-control) * 0.75);
+  --bs-border-radius-lg: var(--sd-radius-card);
+  --bs-border-radius-xl: var(--sd-radius-dialog);
+  --bs-border-width: var(--sd-border-width);
+  --bs-box-shadow: var(--sd-shadow-card);
+  --bs-box-shadow-sm: var(--sd-shadow-header);
+  --bs-box-shadow-lg: var(--sd-shadow-dialog);
+}
+
+[data-bs-theme='dark'] {
+  color-scheme: dark;
+
+  --sd-color-page: #111827;
+  --sd-color-surface: #1b2535;
+  --sd-color-surface-raised: #253247;
+  --sd-color-text: #e8edf5;
+  --sd-color-text-muted: #a7b3c5;
+  --sd-color-border: #39475c;
+  --sd-shadow-header: 0 0.25rem 0.75rem rgb(0 0 0 / 30%);
+  --sd-shadow-card: 0 0.5rem 1.5rem rgb(0 0 0 / 20%);
+  --sd-shadow-dialog: 0 1rem 3rem rgb(0 0 0 / 45%);
+
+  --bs-body-bg: var(--sd-color-page);
+  --bs-body-color: var(--sd-color-text);
+  --bs-secondary-color: var(--sd-color-text-muted);
+  --bs-tertiary-bg: var(--sd-color-surface-raised);
+  --bs-card-bg: var(--sd-color-surface);
+  --bs-card-color: var(--sd-color-text);
+  --bs-list-group-bg: var(--sd-color-surface);
+  --bs-modal-bg: var(--sd-color-surface);
+  --bs-border-color: var(--sd-color-border);
+  --bs-link-color: var(--sd-color-primary);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--sd-font-family);
+  font-size: var(--sd-font-size);
+  line-height: var(--sd-line-height);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--sd-heading-font-family);
+  font-weight: var(--sd-heading-weight);
+  letter-spacing: var(--sd-heading-letter-spacing);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--sd-content-max-width);
+  padding-inline: var(--sd-page-gutter);
+}
+
+.row {
+  --bs-gutter-x: calc(var(--sd-space-unit) * 6);
+  --bs-gutter-y: calc(var(--sd-space-unit) * 3);
+}
+
+.btn:not(.btn-link) {
+  --bs-btn-font-weight: var(--sd-button-font-weight);
+  --bs-btn-padding-x: var(--sd-button-padding-x);
+  --bs-btn-padding-y: var(--sd-button-padding-y);
+  --bs-btn-border-width: var(--sd-button-border-width);
+  border-radius: var(--sd-button-radius);
+}
+
+.btn-primary {
+  --bs-btn-color: var(--sd-button-primary-color);
+  --bs-btn-bg: var(--sd-button-primary-bg);
+  --bs-btn-border-color: var(--sd-button-primary-border);
+  --bs-btn-hover-color: var(--sd-button-primary-hover-color);
+  --bs-btn-hover-bg: var(--sd-button-primary-hover-bg);
+  --bs-btn-hover-border-color: var(--sd-button-primary-hover-border);
+  --bs-btn-active-color: var(--sd-button-primary-hover-color);
+  --bs-btn-active-bg: var(--sd-button-primary-hover-bg);
+  --bs-btn-active-border-color: var(--sd-button-primary-hover-border);
+}
+
+.btn-outline-secondary {
+  --bs-btn-color: var(--sd-button-secondary-color);
+  --bs-btn-border-color: var(--sd-button-secondary-border);
+  --bs-btn-hover-bg: var(--sd-button-secondary-hover-bg);
+  --bs-btn-hover-color: var(--sd-button-secondary-hover-color);
+  --bs-btn-hover-border-color: var(--sd-button-secondary-hover-border);
+  --bs-btn-active-bg: var(--sd-button-secondary-hover-bg);
+  --bs-btn-active-color: var(--sd-button-secondary-hover-color);
+  --bs-btn-active-border-color: var(--sd-button-secondary-hover-border);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--sd-button-outline-primary-color);
+  --bs-btn-border-color: var(--sd-button-outline-primary-border);
+  --bs-btn-hover-bg: var(--sd-button-outline-primary-hover-bg);
+  --bs-btn-hover-color: var(--sd-button-outline-primary-hover-color);
+  --bs-btn-hover-border-color: var(--sd-button-outline-primary-hover-border);
+  --bs-btn-active-bg: var(--sd-button-outline-primary-hover-bg);
+  --bs-btn-active-color: var(--sd-button-outline-primary-hover-color);
+  --bs-btn-active-border-color: var(--sd-button-outline-primary-hover-border);
+}
+
+.btn-outline-danger {
+  --bs-btn-color: var(--sd-button-danger-color);
+  --bs-btn-border-color: var(--sd-button-danger-border);
+  --bs-btn-hover-bg: var(--sd-button-danger-hover-bg);
+  --bs-btn-hover-color: var(--sd-button-danger-hover-color);
+  --bs-btn-hover-border-color: var(--sd-button-danger-hover-border);
+  --bs-btn-active-bg: var(--sd-button-danger-hover-bg);
+  --bs-btn-active-color: var(--sd-button-danger-hover-color);
+  --bs-btn-active-border-color: var(--sd-button-danger-hover-border);
+}
+
+.btn-dark {
+  --bs-btn-bg: var(--sd-button-dark-bg);
+  --bs-btn-color: var(--sd-button-dark-color);
+  --bs-btn-border-color: var(--sd-button-dark-border);
+  --bs-btn-hover-bg: var(--sd-button-dark-hover-bg);
+  --bs-btn-hover-color: var(--sd-button-dark-hover-color);
+  --bs-btn-hover-border-color: var(--sd-button-dark-hover-border);
+}
+
+.btn-light {
+  --bs-btn-bg: var(--sd-button-light-bg);
+  --bs-btn-color: var(--sd-button-light-color);
+  --bs-btn-border-color: var(--sd-button-light-border);
+  --bs-btn-hover-bg: var(--sd-button-light-hover-bg);
+  --bs-btn-hover-color: var(--sd-button-light-hover-color);
+  --bs-btn-hover-border-color: var(--sd-button-light-hover-border);
+}
+
+.sd-tag {
+  display: inline-block;
+  padding: var(--sd-tag-padding-y) var(--sd-tag-padding-x);
+  border: var(--sd-tag-border-width) solid transparent;
+  border-radius: var(--sd-tag-radius);
+  font-size: var(--sd-tag-font-size);
+  font-weight: var(--sd-tag-font-weight);
+  letter-spacing: var(--sd-tag-letter-spacing);
+  line-height: 1;
+}
+
+.sd-tag--status-new {
+  color: var(--sd-tag-status-new-color);
+  background-color: var(--sd-tag-status-new-bg);
+  border-color: var(--sd-tag-status-new-border);
+}
+
+.sd-tag--status-in-progress {
+  color: var(--sd-tag-status-in-progress-color);
+  background-color: var(--sd-tag-status-in-progress-bg);
+  border-color: var(--sd-tag-status-in-progress-border);
+}
+
+.sd-tag--status-resolved {
+  color: var(--sd-tag-status-resolved-color);
+  background-color: var(--sd-tag-status-resolved-bg);
+  border-color: var(--sd-tag-status-resolved-border);
+}
+
+.sd-tag--urgency-low {
+  color: var(--sd-tag-urgency-low-color);
+  background-color: var(--sd-tag-urgency-low-bg);
+  border-color: var(--sd-tag-urgency-low-border);
+}
+
+.sd-tag--urgency-normal {
+  color: var(--sd-tag-urgency-normal-color);
+  background-color: var(--sd-tag-urgency-normal-bg);
+  border-color: var(--sd-tag-urgency-normal-border);
+}
+
+.sd-tag--urgency-high {
+  color: var(--sd-tag-urgency-high-color);
+  background-color: var(--sd-tag-urgency-high-bg);
+  border-color: var(--sd-tag-urgency-high-border);
+}
+
+.sd-tag--urgency-critical {
+  color: var(--sd-tag-urgency-critical-color);
+  background-color: var(--sd-tag-urgency-critical-bg);
+  border-color: var(--sd-tag-urgency-critical-border);
+}
+
+.card,
+.list-group,
+.form-control,
+.form-select,
+.btn,
+.alert {
+  border-radius: var(--sd-radius-control);
+}
+
+.card {
+  --bs-card-bg: var(--sd-color-surface);
+  --bs-card-color: var(--sd-color-text);
+  --bs-card-border-color: var(--sd-color-border);
+  border-radius: var(--sd-radius-card);
+}
+
+.list-group {
+  --bs-list-group-bg: var(--sd-color-surface);
+  --bs-list-group-color: var(--sd-color-text);
+  --bs-list-group-border-color: var(--sd-color-border);
+}
+
+.request-status-dialog > .card {
+  border-radius: var(--sd-radius-dialog);
+}

@@ -1,78 +1,56 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useState, type FormEvent } from 'react'
 import { createRequest } from '../services/requestService'
-import { getUsers } from '../services/userService'
 import type { ServiceRequest, RequestUrgency } from '../types/request.types'
-import type { ServiceUser } from '../types/user.types'
+import { usePreferences } from '../../../app/PreferencesContext'
 
 interface RequestFormProps {
   onCreated: (request: ServiceRequest) => void
 }
 
-const urgencyOptions: { value: RequestUrgency; label: string }[] = [
-  { value: 'LOW', label: 'Low' },
-  { value: 'NORMAL', label: 'Normal' },
-  { value: 'HIGH', label: 'High' },
-  { value: 'CRITICAL', label: 'Critical' },
-]
-
 function RequestForm({ onCreated }: RequestFormProps) {
+  const { messages: t } = usePreferences()
   const [title, setTitle] = useState('')
   const [description, setDescription] = useState('')
   const [category, setCategory] = useState('')
   const [urgency, setUrgency] = useState<RequestUrgency>('NORMAL')
-  const [userCreatorId, setUserCreatorId] = useState('')
-  const [users, setUsers] = useState<ServiceUser[]>([])
-  const [usersLoading, setUsersLoading] = useState(true)
-  const [usersError, setUsersError] = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  useEffect(() => {
-    const controller = new AbortController()
-
-    async function loadUsers() {
-      try {
-        const availableUsers = await getUsers(controller.signal)
-        setUsers(availableUsers)
-      } catch (requestError) {
-        if (!controller.signal.aborted) {
-          setUsersError(
-            requestError instanceof Error
-              ? requestError.message
-              : 'An unexpected error occurred while loading users.',
-          )
-        }
-      } finally {
-        if (!controller.signal.aborted) {
-          setUsersLoading(false)
-        }
-      }
-    }
-
-    void loadUsers()
-    return () => controller.abort()
-  }, [])
-
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    const trimmedTitle = title.trim()
+    const trimmedDescription = description.trim()
+    if (
+      trimmedTitle.length < 3 ||
+      trimmedTitle.length > 100 ||
+      trimmedDescription.length < 10 ||
+      trimmedDescription.length > 2000
+    ) {
+      setError(
+        trimmedTitle.length < 3 || trimmedTitle.length > 100
+          ? t.titleLengthError
+          : t.descriptionLengthError,
+      )
+      return
+    }
+
     setSubmitting(true)
     setError(null)
 
     try {
       const request = await createRequest({
-        title: title.trim(),
-        description: description.trim(),
+        title: trimmedTitle,
+        description: trimmedDescription,
         category: category.trim(),
         status: 'NEW',
         urgency,
-        userCreatorId: userCreatorId.trim(),
       })
       onCreated(request)
     } catch (requestError) {
       setError(
         requestError instanceof Error
           ? requestError.message
-          : 'An unexpected error occurred while creating the request.',
+          : t.unexpectedCreateError,
       )
     } finally {
       setSubmitting(false)
@@ -89,37 +67,55 @@ function RequestForm({ onCreated }: RequestFormProps) {
 
       <div className="mb-3">
         <label htmlFor="request-title" className="form-label">
-          Title
+          {t.title}
         </label>
         <input
           id="request-title"
           className="form-control"
           type="text"
           value={title}
-          onChange={(event) => setTitle(event.target.value)}
+          minLength={3}
+          maxLength={100}
+          aria-describedby="request-title-length"
+          onChange={(event) => {
+            setTitle(event.target.value)
+            setError(null)
+          }}
           required
           autoComplete="off"
         />
+        <div id="request-title-length" className="form-text">
+          {t.titleLengthHint} · {title.trim().length}/100
+        </div>
       </div>
 
       <div className="mb-3">
         <label htmlFor="request-description" className="form-label">
-          Description
+          {t.description}
         </label>
         <textarea
           id="request-description"
           className="form-control"
           rows={5}
           value={description}
-          onChange={(event) => setDescription(event.target.value)}
+          minLength={10}
+          maxLength={2000}
+          aria-describedby="request-description-length"
+          onChange={(event) => {
+            setDescription(event.target.value)
+            setError(null)
+          }}
           required
         />
+        <div id="request-description-length" className="form-text">
+          {t.descriptionLengthHint} · {description.trim().length}/2000
+        </div>
       </div>
 
       <div className="row g-3 mb-3">
         <div className="col-md-6">
           <label htmlFor="request-category" className="form-label">
-            Category
+            {t.category}
           </label>
           <input
             id="request-category"
@@ -127,94 +123,47 @@ function RequestForm({ onCreated }: RequestFormProps) {
             type="text"
             value={category}
             onChange={(event) => setCategory(event.target.value)}
-            placeholder="e.g. Hardware, Software, Access"
+            placeholder={t.categoryPlaceholder}
             required
           />
         </div>
 
         <div className="col-md-6">
           <label htmlFor="request-urgency" className="form-label">
-            Urgency
+            {t.urgency}
           </label>
           <select
             id="request-urgency"
             className="form-select"
             value={urgency}
             onChange={(event) => {
-              const selectedUrgency = urgencyOptions.find(
-                (option) => option.value === event.target.value,
-              )
-              if (selectedUrgency) {
-                setUrgency(selectedUrgency.value)
+              const selectedUrgency = event.target.value
+              if (
+                selectedUrgency === 'LOW' ||
+                selectedUrgency === 'NORMAL' ||
+                selectedUrgency === 'HIGH' ||
+                selectedUrgency === 'CRITICAL'
+              ) {
+                setUrgency(selectedUrgency)
               }
             }}
           >
-            {urgencyOptions.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
+            <option value="LOW">{t.low}</option>
+            <option value="NORMAL">{t.normal}</option>
+            <option value="HIGH">{t.high}</option>
+            <option value="CRITICAL">{t.critical}</option>
           </select>
-        </div>
-      </div>
-
-      {usersError && (
-        <div className="alert alert-danger" role="alert">
-          {usersError}
-        </div>
-      )}
-
-      <div className="mb-4">
-        <label htmlFor="request-creator" className="form-label">
-          Requester
-        </label>
-        <select
-          id="request-creator"
-          className="form-select"
-          value={userCreatorId}
-          onChange={(event) => setUserCreatorId(event.target.value)}
-          required
-          disabled={usersLoading || usersError !== null || users.length === 0}
-          aria-describedby="creator-help"
-        >
-          <option value="">
-            {usersLoading ? 'Loading users…' : 'Select a requester'}
-          </option>
-          {users.map((user) => {
-            const name = [user.firstname, user.lastname]
-              .filter((part) => part !== null && part.trim().length > 0)
-              .join(' ')
-            return (
-              <option key={user.id} value={user.id}>
-                {name ? `${name} (${user.email})` : user.email}
-              </option>
-            )
-          })}
-        </select>
-        <div id="creator-help" className="form-text">
-          {usersLoading
-            ? 'Loading available users.'
-            : usersError
-              ? 'Users could not be loaded. Please try again later.'
-              : users.length === 0
-                ? 'No users are available to create a request.'
-                : 'Choose the user submitting this request.'}
         </div>
       </div>
 
       <div className="d-flex flex-column-reverse flex-sm-row justify-content-end gap-2">
         <a className="btn btn-outline-secondary" href="/requests">
-          Cancel
+          {t.cancel}
         </a>
         <button
           className="btn btn-primary"
           type="submit"
-          disabled={
-            submitting ||
-            usersLoading ||
-            usersError !== null ||
-            users.length === 0
-          }
+          disabled={submitting}
         >
           {submitting ? (
             <>
@@ -222,10 +171,10 @@ function RequestForm({ onCreated }: RequestFormProps) {
                 className="spinner-border spinner-border-sm me-2"
                 aria-hidden="true"
               />
-              Submitting…
+              {t.submitting}
             </>
           ) : (
-            'Submit request'
+            t.submitRequest
           )}
         </button>
       </div>

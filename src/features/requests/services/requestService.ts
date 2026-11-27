@@ -8,6 +8,7 @@ import type {
   RequestStatusHistory,
   RequestStatus,
   ServiceRequest,
+  RequestUrgency,
 } from '../types/request.types'
 
 const apiBaseUrl = (import.meta.env.VITE_API_URL ?? '/api').replace(/\/$/, '')
@@ -113,8 +114,10 @@ export async function getRequests(
   filters: {
     title: string
     status: RequestStatus | ''
+    urgency: RequestUrgency | ''
     sortBy: RequestSortBy
     sortOrder: RequestSortOrder
+    assignedToMe: boolean
   },
   signal?: AbortSignal,
 ): Promise<PaginatedRequests> {
@@ -129,6 +132,12 @@ export async function getRequests(
   }
   if (filters.status) {
     query.set('status', filters.status)
+  }
+  if (filters.urgency) {
+    query.set('urgency', filters.urgency)
+  }
+  if (filters.assignedToMe) {
+    query.set('assignedToMe', 'true')
   }
   const response = await fetch(`${apiBaseUrl}/requests?${query}`, { signal })
   if (!response.ok) {
@@ -195,6 +204,33 @@ export async function advanceRequestStatus(
   if (!response.ok) {
     throw new Error(
       `Could not change request status (HTTP ${response.status}).`,
+    )
+  }
+
+  const updatedRequest: unknown = await response.json()
+  if (!isServiceRequest(updatedRequest)) {
+    throw new Error('The requests API returned an unexpected response.')
+  }
+
+  return updatedRequest
+}
+
+export async function assignRequestOperator(
+  requestId: string,
+  operatorId: string,
+): Promise<ServiceRequest> {
+  const response = await fetch(
+    `${apiBaseUrl}/requests/${encodeURIComponent(requestId)}`,
+    {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ assignedOperatorId: operatorId }),
+    },
+  )
+
+  if (!response.ok) {
+    throw new Error(
+      `Could not assign request to operator (HTTP ${response.status}).`,
     )
   }
 

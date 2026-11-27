@@ -1,11 +1,11 @@
 .request-table {
-  min-width: 980px;
+  min-width: var(--sd-table-min-width);
 }
 
 .request-table th {
-  font-size: 0.75rem;
+  font-size: var(--sd-table-header-font-size);
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: var(--sd-table-header-letter-spacing);
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -13,7 +13,7 @@
 .request-table__sort {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: var(--sd-control-gap);
   padding: 0;
   border: 0;
   color: inherit;
@@ -28,13 +28,13 @@
 }
 
 .request-table__sort:focus-visible {
-  outline: 2px solid var(--bs-primary);
+  outline: var(--sd-border-width) solid var(--bs-primary);
   outline-offset: 3px;
 }
 
 .request-table__summary {
-  max-width: 25rem;
-  min-width: 16rem;
+  max-width: var(--sd-table-summary-max-width);
+  min-width: var(--sd-table-summary-min-width);
 }
 
 .request-table__description {
@@ -45,11 +45,11 @@
 }
 
 .font-sans {
-  font-family: var(--bs-body-font-family);
+  font-family: var(--sd-font-family);
 }
 
 .request-status-dialog {
-  width: min(100% - 2rem, 32rem);
+  width: min(100% - var(--sd-page-gutter), var(--sd-dialog-max-width));
   max-width: none;
   padding: 0;
   border: 0;
@@ -58,5 +58,5 @@
 }
 
 .request-status-dialog::backdrop {
-  background: rgb(0 0 0 / 50%);
+  background: var(--sd-color-overlay);
 }

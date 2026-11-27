@@ -5,5 +5,61 @@
 body {
   margin: 0;
   min-width: 320px;
-  background-color: #f8f9fa;
+  background-color: var(--bs-body-bg);
+  color: var(--bs-body-color);
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  background-color: var(--bs-body-bg);
+  border-bottom: var(--sd-header-accent-width) solid var(--bs-primary);
+  box-shadow: var(--sd-shadow-header);
+}
+
+.app-header__title {
+  color: var(--bs-body-color);
+  font-size: var(--sd-brand-font-size);
+  font-weight: var(--sd-brand-font-weight);
+  letter-spacing: var(--sd-heading-letter-spacing);
+}
+
+.app-header__content {
+  padding-block: var(--sd-header-block-space);
+}
+
+[data-bs-theme='dark'] .card-header.bg-white,
+[data-bs-theme='dark'] .card-footer.bg-white {
+  color: var(--bs-body-color);
+  background-color: var(--bs-tertiary-bg) !important;
+}
+
+[data-bs-theme='dark'] .table-light {
+  --bs-table-bg: var(--bs-tertiary-bg);
+  --bs-table-color: var(--bs-body-color);
+}
+
+[data-bs-theme='dark'] .btn-close {
+  filter: var(--bs-btn-close-white-filter);
+}
+
+main.container {
+  padding-block: var(--sd-page-block-space) !important;
+}
+
+.login-page {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 1.5rem;
+  background:
+    radial-gradient(ellipse at 15% 15%, color-mix(in srgb, var(--bs-primary) 12%, transparent), transparent 38%),
+    var(--bs-body-bg);
+}
+
+.login-card {
+  width: min(100%, 28rem);
+  border-color: var(--bs-border-color);
+  box-shadow: var(--sd-shadow-header);
 }

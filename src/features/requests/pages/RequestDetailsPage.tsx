@@ -1,32 +1,49 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { getRequest } from '../services/requestService'
 import type { RequestDetails, RequestStatus } from '../types/request.types'
+import { usePreferences } from '../../../app/PreferencesContext'
 
 interface RequestDetailsPageProps {
   requestId: string
 }
 
 const statusStyles: Record<RequestStatus, string> = {
-  NEW: 'text-bg-primary',
-  IN_PROGRESS: 'text-bg-warning',
-  RESOLVED: 'text-bg-success',
+  NEW: 'sd-tag sd-tag--status-new',
+  IN_PROGRESS: 'sd-tag sd-tag--status-in-progress',
+  RESOLVED: 'sd-tag sd-tag--status-resolved',
 }
 
-function formatLabel(value: string) {
+function formatLabel(
+  value: string,
+  messages: ReturnType<typeof usePreferences>['messages'],
+) {
+  if (value === 'NEW') return messages.new
+  if (value === 'IN_PROGRESS') return messages.inProgress
+  if (value === 'RESOLVED') return messages.resolved
+  if (value === 'LOW') return messages.low
+  if (value === 'NORMAL') return messages.normal
+  if (value === 'HIGH') return messages.high
+  if (value === 'CRITICAL') return messages.critical
+
   return value
     .toLowerCase()
     .replaceAll('_', ' ')
     .replace(/\b\w/g, (letter) => letter.toUpperCase())
 }
 
-function formatDate(value: string) {
+function formatDate(value: string, locale: string, unknownDate: string) {
   const date = new Date(value)
-  return Number.isNaN(date.getTime()) ? 'Unknown date' : date.toLocaleString()
+  return Number.isNaN(date.getTime())
+    ? unknownDate
+    : date.toLocaleString(locale)
 }
 
-function formatUserName(user: RequestDetails['userCreator'] | null): string {
+function formatUserName(
+  user: RequestDetails['userCreator'] | null,
+  notRecorded: string,
+): string {
   if (!user) {
-    return 'Not recorded'
+    return notRecorded
   }
   const name = [user.firstname, user.lastname]
     .filter((part) => part !== null && part.trim().length > 0)
@@ -35,6 +52,11 @@ function formatUserName(user: RequestDetails['userCreator'] | null): string {
 }
 
 function RequestDetailsPage({ requestId }: RequestDetailsPageProps) {
+  const { language, messages: t } = usePreferences()
+  const messagesRef = useRef(t)
+  useEffect(() => {
+    messagesRef.current = t
+  }, [t])
   const [request, setRequest] = useState<RequestDetails | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -50,7 +72,7 @@ function RequestDetailsPage({ requestId }: RequestDetailsPageProps) {
           setError(
             requestError instanceof Error
               ? requestError.message
-              : 'An unexpected error occurred while loading the request.',
+              : messagesRef.current.unexpectedRequestLoadError,
           )
         }
       } finally {
@@ -67,14 +89,14 @@ function RequestDetailsPage({ requestId }: RequestDetailsPageProps) {
   return (
     <main className="container py-5">
       <a className="text-decoration-none" href="/requests">
-        &larr; Back to requests
+        &larr; {t.backToRequests}
       </a>
 
       <header className="mt-4 mb-4">
         <p className="text-uppercase small fw-semibold text-primary mb-1">
-          Service desk
+          {t.serviceDesk}
         </p>
-        <h1 className="h2 mb-1">Request details</h1>
+        <h1 className="h2 mb-1">{t.requestDetails}</h1>
       </header>
 
       {loading ? (
@@ -83,7 +105,7 @@ function RequestDetailsPage({ requestId }: RequestDetailsPageProps) {
             className="spinner-border spinner-border-sm text-primary"
             aria-hidden="true"
           />
-          <span>Loading request…</span>
+          <span>{t.loadingRequest}</span>
         </div>
       ) : error ? (
         <div className="alert alert-danger" role="alert">
@@ -97,30 +119,34 @@ function RequestDetailsPage({ requestId }: RequestDetailsPageProps) {
                 <div className="d-flex flex-wrap justify-content-between gap-3 mb-3">
                   <h2 className="h3 mb-0">{request.title}</h2>
                   <span
-                    className={`badge align-self-start ${statusStyles[request.status]}`}
+                    className={`${statusStyles[request.status]} align-self-start`}
                   >
-                    {formatLabel(request.status)}
+                    {formatLabel(request.status, t)}
                   </span>
                 </div>
                 <p className="text-body-secondary mb-4">
                   {request.description}
                 </p>
                 <dl className="row mb-0">
-                  <dt className="col-sm-4">Category</dt>
+                  <dt className="col-sm-4">{t.category}</dt>
                   <dd className="col-sm-8">{request.category}</dd>
-                  <dt className="col-sm-4">Urgency</dt>
-                  <dd className="col-sm-8">{formatLabel(request.urgency)}</dd>
-                  <dt className="col-sm-4">Creator</dt>
+                  <dt className="col-sm-4">{t.urgency}</dt>
+                  <dd className="col-sm-8">{formatLabel(request.urgency, t)}</dd>
+                  <dt className="col-sm-4">{t.creator}</dt>
                   <dd className="col-sm-8">
-                    {formatUserName(request.userCreator)}
+                    {formatUserName(request.userCreator, t.notRecorded)}
                   </dd>
-                  <dt className="col-sm-4">Assigned operator</dt>
+                  <dt className="col-sm-4">{t.assignedOperator}</dt>
                   <dd className="col-sm-8">
-                    {formatUserName(request.assignedOperator)}
+                    {formatUserName(request.assignedOperator, t.notRecorded)}
                   </dd>
-                  <dt className="col-sm-4">Created</dt>
+                  <dt className="col-sm-4">{t.dateCreated}</dt>
                   <dd className="col-sm-8 mb-0">
-                    {formatDate(request.createdAt)}
+                    {formatDate(
+                      request.createdAt,
+                      language === 'fr' ? 'fr-FR' : 'en-US',
+                      t.unknownDate,
+                    )}
                   </dd>
                 </dl>
               </div>
@@ -134,12 +160,12 @@ function RequestDetailsPage({ requestId }: RequestDetailsPageProps) {
             >
               <div className="card-header bg-white py-3">
                 <h2 id="status-history-title" className="h5 mb-0">
-                  Status history
+                  {t.statusHistory}
                 </h2>
               </div>
               {request.statusHistory.length === 0 ? (
                 <p className="card-body text-body-secondary mb-0">
-                  No status history has been recorded.
+                  {t.noStatusHistory}
                 </p>
               ) : (
                 <ol className="list-group list-group-flush">
@@ -148,19 +174,24 @@ function RequestDetailsPage({ requestId }: RequestDetailsPageProps) {
                       <div className="d-flex justify-content-between align-items-start gap-3">
                         <div>
                           <span
-                            className={`badge ${statusStyles[entry.status]}`}
+                            className={statusStyles[entry.status]}
                           >
-                            {formatLabel(entry.status)}
+                            {formatLabel(entry.status, t)}
                           </span>
                           <div className="small text-body-secondary mt-2">
-                            Changed by {formatUserName(entry.assigningUser)}
+                            {t.changedBy}{' '}
+                            {formatUserName(entry.assigningUser, t.notRecorded)}
                           </div>
                         </div>
                         <time
                           className="small text-body-secondary text-end"
                           dateTime={entry.createdAt}
                         >
-                          {formatDate(entry.createdAt)}
+                          {formatDate(
+                            entry.createdAt,
+                            language === 'fr' ? 'fr-FR' : 'en-US',
+                            t.unknownDate,
+                          )}
                         </time>
                       </div>
                     </li>

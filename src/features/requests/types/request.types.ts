@@ -46,7 +46,6 @@ export interface CreateRequestInput {
   category: string
   status: RequestStatus
   urgency: RequestUrgency
-  userCreatorId: string
 }
 
 export interface PaginatedRequests {
